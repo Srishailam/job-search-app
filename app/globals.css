@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.5rem;
+
+  /* Light theme - Clean & Modern */
+  --background: 0 0% 98%;
+  --foreground: 0 0% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 10%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 10%;
+  --primary: 220 70% 50%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 14% 96%;
+  --secondary-foreground: 0 0% 10%;
+  --muted: 220 14% 96%;
+  --muted-foreground: 220 10% 46%;
+  --accent: 220 14% 96%;
+  --accent-foreground: 0 0% 10%;
+  --destructive: 0 84% 60%;
+  --border: 220 13% 91%;
+  --input: 220 13% 91%;
+  --ring: 220 70% 50%;
+
+  /* Badge colors */
+  --badge-senior: 24 95% 53%;
+  --badge-senior-bg: 24 100% 95%;
+  --badge-mid: 142 71% 45%;
+  --badge-mid-bg: 142 76% 94%;
+  --badge-entry: 217 91% 60%;
+  --badge-entry-bg: 217 91% 95%;
+  --badge-principal: 24 95% 53%;
+  --badge-fullstack: 142 71% 45%;
+  --badge-backend: 142 71% 45%;
+  --badge-frontend: 217 91% 60%;
+
+  /* Salary color */
+  --salary: 162 63% 41%;
+
+  /* Location tag */
+  --location-bg: 217 91% 95%;
+  --location-text: 217 91% 45%;
+}
+
+.dark {
+  --background: 224 71% 4%;
+  --foreground: 213 31% 91%;
+  --card: 224 71% 6%;
+  --card-foreground: 213 31% 91%;
+  --popover: 224 71% 6%;
+  --popover-foreground: 213 31% 91%;
+  --primary: 217 91% 60%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 223 47% 11%;
+  --secondary-foreground: 213 31% 91%;
+  --muted: 223 47% 11%;
+  --muted-foreground: 215 20% 65%;
+  --accent: 223 47% 11%;
+  --accent-foreground: 213 31% 91%;
+  --destructive: 0 62% 30%;
+  --border: 216 34% 17%;
+  --input: 216 34% 17%;
+  --ring: 217 91% 60%;
+
+  /* Badge colors - dark mode */
+  --badge-senior: 24 95% 60%;
+  --badge-senior-bg: 24 80% 15%;
+  --badge-mid: 142 71% 50%;
+  --badge-mid-bg: 142 50% 12%;
+  --badge-entry: 217 91% 65%;
+  --badge-entry-bg: 217 70% 15%;
+
+  /* Salary color - dark mode */
+  --salary: 162 63% 50%;
+
+  /* Location tag - dark mode */
+  --location-bg: 217 70% 15%;
+  --location-text: 217 91% 70%;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family:
+    'Plus Jakarta Sans',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Badge utility classes */
+.badge-senior {
+  background-color: hsl(var(--badge-senior-bg));
+  color: hsl(var(--badge-senior));
+}
+
+.badge-mid {
+  background-color: hsl(var(--badge-mid-bg));
+  color: hsl(var(--badge-mid));
+}
+
+.badge-entry {
+  background-color: hsl(var(--badge-entry-bg));
+  color: hsl(var(--badge-entry));
+}
+
+.badge-fullstack {
+  background-color: hsl(142 76% 94%);
+  color: hsl(142 71% 45%);
+}
+
+.dark .badge-fullstack {
+  background-color: hsl(142 50% 12%);
+  color: hsl(142 71% 50%);
+}
+
+.badge-backend {
+  background-color: hsl(142 76% 94%);
+  color: hsl(142 71% 45%);
+}
+
+.dark .badge-backend {
+  background-color: hsl(142 50% 12%);
+  color: hsl(142 71% 50%);
+}
+
+.salary-text {
+  color: hsl(var(--salary));
+}
+
+.location-tag {
+  background-color: hsl(var(--location-bg));
+  color: hsl(var(--location-text));
+}
